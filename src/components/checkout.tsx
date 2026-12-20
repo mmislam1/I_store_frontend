@@ -11,7 +11,6 @@ import { Icon } from './icons';
 interface PendingOrder { key: string; body: OrderInput }
 const storageKey = 'store-pending-order';
 const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-const minimumDelay = Math.max(0, Math.min(60000, Number(process.env.NEXT_PUBLIC_SUBMISSION_DELAY_MS ?? 2000) || 0));
 
 function getClientId() {
   let id = localStorage.getItem('store-client-id');
@@ -19,7 +18,7 @@ function getClientId() {
   return id;
 }
 
-export function Checkout() {
+export function Checkout({ minimumDelay }: { minimumDelay: number }) {
   const { lines, hydrated } = useSelector((state: RootState) => state.cart);
   const dispatch = useDispatch<AppDispatch>();
   const router = useRouter();
