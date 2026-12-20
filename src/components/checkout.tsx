@@ -76,7 +76,7 @@ export function Checkout({ minimumDelay }: { minimumDelay: number }) {
         sessionStorage.setItem('store-receipt', JSON.stringify(outcome.value));
         sessionStorage.removeItem(storageKey);
         pendingRef.current = null;
-        dispatch(cartActions.clear());
+        dispatch(cartActions.completeOrder(attempt.body.items));
         router.push('/checkout/success');
       } else {
         const status = (outcome.reason as { status?: number | string })?.status;

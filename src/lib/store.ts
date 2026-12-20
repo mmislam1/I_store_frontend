@@ -37,6 +37,13 @@ const cart = createSlice({
       state.lines = state.lines.filter(item => item.product.id !== action.payload);
     },
     clear(state) { state.lines = []; },
+    completeOrder(state, action: PayloadAction<OrderInput['items']>) {
+      state.lines = state.lines.flatMap(line => {
+        const ordered = action.payload.find(item => item.productId === line.product.id)?.quantity ?? 0;
+        const quantity = line.quantity - ordered;
+        return quantity > 0 ? [{ ...line, quantity }] : [];
+      });
+    },
   },
 });
 export const cartActions = cart.actions;
